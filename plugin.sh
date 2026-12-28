@@ -128,8 +128,8 @@ main() {
     '{text: $text} + (if $set == "" then {} else {social_set: $set} end)')" || fail "could not build the request."
   if [ -n "${PLUGIN_NETWORKS:-}" ]; then
     list="$(jq -cn --arg n "$PLUGIN_NETWORKS" '$n | split(",") | map(gsub("\\s"; "")) | map(select(. != ""))')"
-    jq -e 'length > 0 and all(IN("x", "linkedin", "threads", "bluesky", "instagram", "tiktok", "all"))' <<<"$list" >/dev/null ||
-      fail "'networks' takes x, linkedin, threads, bluesky, instagram, tiktok or all."
+    jq -e 'length > 0 and all(IN("x", "linkedin", "threads", "bluesky", "instagram", "tiktok", "facebook", "all"))' <<<"$list" >/dev/null ||
+      fail "'networks' takes x, linkedin, threads, bluesky, instagram, tiktok, facebook or all."
     body="$(jq --argjson networks "$list" '. + {networks: $networks}' <<<"$body")"
   fi
   if [ "$path" = "/v1/posts" ]; then

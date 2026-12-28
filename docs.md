@@ -44,7 +44,7 @@ Create a key in SupaBird under **Profile → API & Apps** and add it to Woodpeck
 | `text`          | `{repo_name} {tag} is out: {link}` | The message, with the placeholders below                                                                    |
 | `schedule`      | `false`                          | `true` schedules the post on your real accounts instead of saving a draft                                    |
 | `scheduled_at`  | next free posting slot           | ISO 8601 time in the future, such as `2030-01-31T09:00:00Z`. Needs `schedule: true`                          |
-| `networks`      | X                                | A list of `x`, `linkedin`, `threads`, `bluesky`, `instagram`, `tiktok`, or `all`                             |
+| `networks`      | X                                | A list of `x`, `linkedin`, `threads`, `bluesky`, `instagram`, `tiktok`, `facebook`, or `all`                 |
 | `social_set`    | your default set                 | Which social set (brand) to use. Needed to schedule when your account has several                             |
 | `fail_on_error` | `false`                          | `true` fails the step when SupaBird can't take the message. Otherwise the step only says so and passes        |
 
